@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring MVC Functional Endpoints</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Spring MVC Functional Endpoints</h1>
+
+        <p>
+            This application demonstrates Spring MVC's functional programming model
+            using <strong>HandlerFunction</strong>, <strong>ServerRequest</strong>,
+            <strong>ServerResponse</strong>, and <strong>RouterFunction</strong>.
+        </p>
+
+        <h2>Available Endpoints</h2>
+
+        <ul class="endpoints">
+            <li>
+                <span class="method method-get">GET</span>
+                <code>/greeting?name={name}</code>
+                <br><small>Returns greeting message. Default: "Hello, World"</small>
+            </li>
+            <li>
+                <span class="method method-get">GET</span>
+                <code>/farewell?name={name}</code>
+                <br><small>Returns farewell message. Default: "Goodbye, World!"</small>
+            </li>
+            <li>
+                <span class="method method-get">GET</span>
+                <code>/weather?city={city}</code>
+                <br><small>Returns weather information for the specified city</small>
+            </li>
+            <li>
+                <span class="method method-get">GET</span>
+                <code>/user/{id}</code>
+                <br><small>Returns user by ID (path variable example)</small>
+            </li>
+            <li>
+                <span class="method method-post">POST</span>
+                <code>/user</code>
+                <br><small>Creates a new user with form data</small>
+            </li>
+            <li>
+                <span class="method method-get">GET</span>
+                <code>/api/user</code>
+                <br><small>Returns user details as JSON</small>
+            </li>
+            <li>
+                <span class="method method-post">POST</span>
+                <code>/api/person</code>
+                <br><small>Creates a new person with validation (JSON body)</small>
+            </li>
+        </ul>
+
+        <h2>Try It Out</h2>
+
+        <p>Open your browser's developer console (F12) and try:</p>
+
+        <pre><code>// Fetch greeting
+fetch('/greeting?name=Semirah')
+  .then(r => r.text())
+  .then(console.log);
+
+// Fetch weather
+fetch('/weather?city=Seattle')
+  .then(r => r.text())
+  .then(console.log);
+
+// Get user JSON
+fetch('/api/user')
+  .then(r => r.json())
+  .then(console.log);
+
+// Create person
+fetch('/api/person', {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({name: 'John', age: 25})
+}).then(r => r.text())
+  .then(console.log);</code></pre>
+
+        <h2>Coffee Shop Analogy</h2>
+
+        <p>Understanding functional endpoints is like understanding a coffee shop:</p>
+
+        <ul>
+            <li><strong>HandlerFunction</strong> = The Barista (handles your order)</li>
+            <li><strong>ServerRequest</strong> = The Order Sheet (immutable, what you want)</li>
+            <li><strong>ServerResponse</strong> = Your Coffee (immutable, what's prepared)</li>
+            <li><strong>RouterFunction</strong> = Menu Routing (which barista handles which order)</li>
+        </ul>
+
+        <footer>
+            <p>Spring MVC Functional Endpoints Demo &bull; Spring Boot 3.4.x</p>
+        </footer>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
